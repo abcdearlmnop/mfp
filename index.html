@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f1115">
+<title>MacroTrack</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>MacroTrack</h1>
+  <nav>
+    <button data-tab="today" class="active">Today</button>
+    <button data-tab="history">History</button>
+    <button data-tab="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+<!-- TODAY -->
+<section id="today" class="tab active">
+  <div class="datebar">
+    <button id="prevDay">‹</button>
+    <strong id="dateLabel"></strong>
+    <button id="nextDay">›</button>
+  </div>
+
+  <div class="card">
+    <div id="remWrap" class="remaining">
+      <span id="remaining">0</span><small id="remLabel">kcal left</small>
+    </div>
+    <div class="eq">
+      <span>Goal <b id="goalVal"></b></span>
+      <span>− Food <b id="eatenVal"></b></span>
+      <span>+ Exercise <b id="exVal"></b></span>
+    </div>
+    <div class="bar"><div id="calBar"></div></div>
+    <div id="macroBars"></div>
+  </div>
+
+  <div class="card">
+    <h2>Add food</h2>
+    <input id="foodSearch" placeholder="Search food (e.g. chicken breast)" autocomplete="off">
+    <ul id="results"></ul>
+    <div id="picker" hidden>
+      <p id="pickedName"></p>
+      <div class="row">
+        <input id="grams" type="number" min="1" value="100" inputmode="decimal"><span>g</span>
+        <select id="meal">
+          <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option>
+        </select>
+      </div>
+      <p id="preview" class="preview"></p>
+      <button id="logBtn" class="primary full">Log food</button>
+    </div>
+    <details>
+      <summary>Add a custom food (values per 100 g)</summary>
+      <input id="cName" placeholder="Name (e.g. Mom's adobo)">
+      <div class="grid4">
+        <input id="cKcal" type="number" placeholder="kcal">
+        <input id="cP" type="number" placeholder="Protein">
+        <input id="cC" type="number" placeholder="Carbs">
+        <input id="cF" type="number" placeholder="Fat">
+      </div>
+      <button id="saveCustom" class="full">Save custom food</button>
+      <p id="customMsg" class="muted"></p>
+    </details>
+  </div>
+
+  <div id="mealsList"></div>
+
+  <div class="card">
+    <h2>Exercise</h2>
+    <div class="row">
+      <input id="exName" placeholder="e.g. Running 30 min">
+      <input id="exKcal" type="number" placeholder="kcal" style="max-width:90px">
+      <button id="addEx">Add</button>
+    </div>
+    <div id="exList"></div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="tab">
+  <div class="card">
+    <h2>Last 7 days</h2>
+    <div id="weekChart" class="chart"></div>
+    <p id="weekStats" class="muted"></p>
+  </div>
+  <div class="card">
+    <h2>Weight</h2>
+    <div class="row">
+      <input id="wVal" type="number" step="0.1" placeholder="Today's weight (kg)">
+      <button id="addWeight">Save</button>
+    </div>
+    <div id="weightList"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="tab">
+  <div class="card">
+    <h2>Calculate my goal</h2>
+    <div class="grid2">
+      <label>Sex<select id="p_sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+      <label>Age<input id="p_age" type="number"></label>
+      <label>Height (cm)<input id="p_height" type="number"></label>
+      <label>Weight (kg)<input id="p_weight" type="number" step="0.1"></label>
+      <label>Activity<select id="p_activity">
+        <option value="1.2">Sedentary</option>
+        <option value="1.375">Light (1–3x/week)</option>
+        <option value="1.55">Moderate (3–5x/week)</option>
+        <option value="1.725">Very active</option>
+        <option value="1.9">Athlete</option>
+      </select></label>
+      <label>Deficit<select id="p_deficit">
+        <option value="0">Maintain</option>
+        <option value="250">−250 kcal (slow)</option>
+        <option value="500">−500 kcal (~0.5 kg/wk)</option>
+        <option value="750">−750 kcal (fast)</option>
+      </select></label>
+      <label>Protein (g per kg)<input id="p_pkg" type="number" step="0.1"></label>
+    </div>
+    <button id="calcBtn" class="primary full">Calculate &amp; apply</button>
+    <p id="calcOut" class="muted"></p>
+  </div>
+
+  <div class="card">
+    <h2>Daily targets</h2>
+    <div class="grid2">
+      <label>Calories<input id="s_goal" type="number"></label>
+      <label>Protein (g)<input id="s_protein" type="number"></label>
+      <label>Carbs (g)<input id="s_carbs" type="number"></label>
+      <label>Fat (g)<input id="s_fat" type="number"></label>
+    </div>
+    <label>USDA API key<input id="s_apiKey" placeholder="DEMO_KEY"></label>
+    <button id="saveGoals" class="full">Save</button>
+  </div>
+
+  <div class="card">
+    <h2>Backup</h2>
+    <div class="row">
+      <button id="exportBtn">Export</button>
+      <label class="btnlike">Import<input id="importFile" type="file" accept=".json" hidden></label>
+    </div>
+    <button id="resetBtn" class="danger full">Erase all data</button>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
